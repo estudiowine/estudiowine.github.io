@@ -17,6 +17,7 @@
   };
   const PAGES = [['inicio','index.html','Inicio'],['proyectos','proyectos.html','Proyectos'],['equipo','equipo.html','Equipo'],['contacto','contacto.html','Contacto']];
   const current = document.body.dataset.page;
+  const root = document.body.dataset.root || '';
   const ext = k => k === 'email' ? '' : ' target="_blank" rel="noopener"';
 
   // Íconos dentro del contenido (página de contacto)
@@ -27,10 +28,10 @@
 
   const hdr = document.createElement('header');
   hdr.className = 'hdr';
-  hdr.innerHTML = `<a class="brand" href="index.html">Wine Design Studio</a>
+  hdr.innerHTML = `<a class="brand" href="${root}index.html">Wine Design Studio</a>
     <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <ul class="nav">${PAGES.map(([id, href, label]) =>
-      `<li><a href="${href}"${id === current ? ' aria-current="page"' : ''}>${label}</a></li>`).join('')}</ul>`;
+      `<li><a href="${root}${href}"${id === current ? ' aria-current="page"' : ''}>${label}</a></li>`).join('')}</ul>`;
   document.body.prepend(hdr);
 
   const foot = document.createElement('footer');
