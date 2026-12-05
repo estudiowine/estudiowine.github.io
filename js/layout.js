@@ -9,11 +9,11 @@
     youtube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.2 5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg>'
   };
   const LINKS = {
-    instagram: 'https://www.instagram.com/studio_wine_/',
-    linkedin: 'https://www.linkedin.com/company/studiowinedesign/',
-    facebook: 'https://www.facebook.com/studio.winedesign',
+    instagram: 'https://www.instagram.com/studiowinearq/',
+    linkedin: 'https://www.linkedin.com/company/studiowinearq/',
+    facebook: 'https://www.facebook.com/studiowinearq',
     email: 'mailto:studio.winedesign@gmail.com',
-    youtube: 'https://www.youtube.com/@studio_wine'
+    youtube: 'https://www.youtube.com/@studiowinearq'
   };
   const PAGES = [['inicio','index.html','Inicio'],['proyectos','proyectos.html','Proyectos'],['equipo','equipo.html','Equipo'],['contacto','contacto.html','Contacto']];
   const current = document.body.dataset.page;

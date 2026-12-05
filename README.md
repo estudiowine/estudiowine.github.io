@@ -1,6 +1,6 @@
 # WINE Design Studio — sitio web
 
-Página del estudio, publicada en **https://studio-wine.github.io**.
+Página del estudio, publicada en **https://studiowinearq.github.io**.
 
 Sitio estático (HTML + CSS + un poco de JavaScript), sin dependencias ni compilación. Cada cambio que se guarda en la rama `main` se publica solo en 1–2 minutos.
 
