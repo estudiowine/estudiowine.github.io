@@ -9,9 +9,9 @@
       st.id = 'lb-style';
       st.textContent = `.gal img{cursor:zoom-in}
 .gal img:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.lb{position:fixed;inset:0;z-index:100;background:rgba(15,15,15,.94);display:grid;place-items:center;padding:56px 72px}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(15,15,15,.94);display:flex;align-items:center;justify-content:center}
 .lb[hidden]{display:none}
-.lb-img{max-width:100%;max-height:calc(100vh - 112px);object-fit:contain;cursor:default;user-select:none}
+.lb .lb-img{display:block;width:auto;height:auto;max-width:calc(100vw - 144px);max-height:calc(100vh - 112px);object-fit:contain;cursor:default;user-select:none}
 .lb-btn{position:absolute;width:48px;height:48px;display:grid;place-items:center;background:none;border:0;color:#fff;opacity:.8;cursor:pointer;border-radius:50%}
 .lb-btn:hover,.lb-btn:focus-visible{opacity:1;background:rgba(255,255,255,.1);outline:none}
 .lb-btn[hidden]{display:none}
@@ -20,7 +20,7 @@
 .lb-prev{left:12px;top:50%;transform:translateY(-50%)}
 .lb-next{right:12px;top:50%;transform:translateY(-50%)}
 .lb-count{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;opacity:.7;font:13px "Lato",sans-serif}
-@media(max-width:600px){.lb{padding:56px 8px}.lb-prev,.lb-next{top:auto;bottom:6px;transform:none}.lb-prev{left:8px}.lb-next{right:8px}}`;
+@media(max-width:600px){.lb .lb-img{max-width:calc(100vw - 16px);max-height:calc(100vh - 128px)}.lb-prev,.lb-next{top:auto;bottom:6px;transform:none}.lb-prev{left:8px}.lb-next{right:8px}}`;
       document.head.append(st);
     }
     const box = document.createElement('div');
