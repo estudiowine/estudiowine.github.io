@@ -3,6 +3,26 @@
 {
   const imgs = [...document.querySelectorAll('.gal img')];
   if (imgs.length) {
+    if (!document.getElementById('lb-style')) {
+      // Estilos del visor incluidos aquí para que funcione aunque el navegador tenga guardada una versión vieja del CSS.
+      const st = document.createElement('style');
+      st.id = 'lb-style';
+      st.textContent = `.gal img{cursor:zoom-in}
+.gal img:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(15,15,15,.94);display:grid;place-items:center;padding:56px 72px}
+.lb[hidden]{display:none}
+.lb-img{max-width:100%;max-height:calc(100vh - 112px);object-fit:contain;cursor:default;user-select:none}
+.lb-btn{position:absolute;width:48px;height:48px;display:grid;place-items:center;background:none;border:0;color:#fff;opacity:.8;cursor:pointer;border-radius:50%}
+.lb-btn:hover,.lb-btn:focus-visible{opacity:1;background:rgba(255,255,255,.1);outline:none}
+.lb-btn[hidden]{display:none}
+.lb-btn svg{width:28px;height:28px}
+.lb-close{top:12px;right:12px}
+.lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+.lb-next{right:12px;top:50%;transform:translateY(-50%)}
+.lb-count{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;opacity:.7;font:13px "Lato",sans-serif}
+@media(max-width:600px){.lb{padding:56px 8px}.lb-prev,.lb-next{top:auto;bottom:6px;transform:none}.lb-prev{left:8px}.lb-next{right:8px}}`;
+      document.head.append(st);
+    }
     const box = document.createElement('div');
     box.className = 'lb';
     box.setAttribute('role', 'dialog');
@@ -36,13 +56,13 @@
       show(n);
       box.hidden = false;
       document.documentElement.style.overflow = 'hidden';
-      box.querySelector('.lb-close').focus();
+      box.querySelector('.lb-close').focus({ preventScroll: true });
     };
     const close = () => {
       box.hidden = true;
       big.removeAttribute('src');
       document.documentElement.style.overflow = '';
-      if (lastFocus) lastFocus.focus();
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
     };
 
     imgs.forEach((im, n) => {
