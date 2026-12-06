@@ -116,5 +116,5 @@ p{margin:0 0 12px}
 .hdr:not(.solid).brand-dark .brand{color:#212121}
 .hdr:not(.solid).nav-dark .nav a,.hdr:not(.solid).nav-dark .menu-btn{color:#212121}
 .hdr:not(.solid).nav-dark .nav a[aria-current=page]{color:#2f6f69}
-.hero.hero-light::before{opacity:0}
+.hero.hero-light::before{background:linear-gradient(to bottom,rgba(255,255,255,.7),rgba(255,255,255,.35) 7%,rgba(255,255,255,0) 16%)}
 @media(max-width:720px){.hdr:not(.solid).nav-dark .nav.open a{color:#fff}}
