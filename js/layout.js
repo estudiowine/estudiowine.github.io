@@ -12,7 +12,7 @@
     instagram: 'https://www.instagram.com/estudiowine/',
     linkedin: 'https://www.linkedin.com/company/studiowinedesign/',
     facebook: 'https://www.facebook.com/estudiowine',
-    email: 'mailto:studio.winedesign@gmail.com',
+    email: 'mailto:estudiowinearq@gmail.com',
     youtube: 'https://www.youtube.com/@estudiowine'
   };
   const PAGES = [['inicio','index.html','Inicio'],['proyectos','proyectos.html','Proyectos'],['equipo','equipo.html','Equipo'],['contacto','contacto.html','Contacto']];
