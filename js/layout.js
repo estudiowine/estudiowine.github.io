@@ -49,4 +49,40 @@
   const onScroll = () => hdr.classList.toggle('solid', scrollY > 40 || nav.classList.contains('open'));
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // Menú sobre la foto de portada: negro si la foto es clara arriba, blanco si es oscura.
+  // Se mide por separado la zona del nombre (izquierda) y la del menú (derecha).
+  const hero = document.querySelector('.hero');
+  const bgUrl = hero && (getComputedStyle(hero).backgroundImage.match(/url\(["']?(.*?)["']?\)/) || [])[1];
+  if (bgUrl) {
+    const pic = new Image();
+    pic.onload = () => {
+      const brand = hdr.querySelector('.brand');
+      const measure = () => {
+        const W = hero.clientWidth, H = hero.clientHeight, w = pic.naturalWidth, h = pic.naturalHeight;
+        const s = Math.max(W / w, H / h);                 // background-size: cover
+        const ox = (w * s - W) / 2, oy = (h * s - H) / 2; // background-position: center
+        const bandH = hdr.offsetHeight;
+        const zone = (x0, x1) => {                        // brillo medio (0–255) de una franja visible
+          const c = document.createElement('canvas');
+          c.width = 40; c.height = 6;
+          const g = c.getContext('2d', { willReadFrequently: true });
+          g.drawImage(pic, (x0 + ox) / s, oy / s, (x1 - x0) / s, bandH / s, 0, 0, 40, 6);
+          const d = g.getImageData(0, 0, 40, 6).data;
+          let sum = 0;
+          for (let k = 0; k < d.length; k += 4) sum += 0.2126 * d[k] + 0.7152 * d[k + 1] + 0.0722 * d[k + 2];
+          return sum / (d.length / 4);
+        };
+        const r = (btn.offsetParent ? btn : nav).getBoundingClientRect();
+        const brandLight = zone(0, Math.min(W, brand.getBoundingClientRect().right + 16)) > 150;
+        const navLight = zone(Math.max(0, Math.min(r.left, W - 60) - 16), W) > 150;
+        hdr.classList.toggle('brand-dark', brandLight);
+        hdr.classList.toggle('nav-dark', navLight);
+        hero.classList.toggle('hero-light', brandLight || navLight);
+      };
+      measure();
+      addEventListener('resize', measure);
+    };
+    pic.src = bgUrl;
+  }
 }

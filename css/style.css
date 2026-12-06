@@ -110,3 +110,11 @@ p{margin:0 0 12px}
 .row a img{transition:opacity .2s}
 .row a:hover img{opacity:.85}
 .row h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Menú negro sobre portadas claras (lo decide js/layout.js midiendo la foto) */
+.brand,.nav a,.menu-btn{transition:color .25s}
+.hdr:not(.solid).brand-dark .brand{color:#212121}
+.hdr:not(.solid).nav-dark .nav a,.hdr:not(.solid).nav-dark .menu-btn{color:#212121}
+.hdr:not(.solid).nav-dark .nav a[aria-current=page]{color:#2f6f69}
+.hero.hero-light::before{opacity:0}
+@media(max-width:720px){.hdr:not(.solid).nav-dark .nav.open a{color:#fff}}
